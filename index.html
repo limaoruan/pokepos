@@ -16,7 +16,7 @@
 <meta name="application-name" content="PokéPOS">
 <meta name="version" content="1.3">
 <meta name="date" content="2026-10-06">
-<meta name="revised" content="2026-11-10T08:41:00-03:00">
+<meta name="revised" content="2026-11-20T10:00:00-03:00">
 <meta name="category" content="BusinessApplication">
 <meta name="subject" content="Estoque, entregas e caixa da PokéBottons">
 <meta name="language" content="pt-BR">
@@ -334,16 +334,19 @@ async function abrirFolha(f){
   <div class="grid">${l.map(b=>`<div class="card"><div class="row sp"><b>${esc(b.pid)}</b><small>Item: ${b.item}</small></div>
   <p style="margin:.3rem 0 0">Arte: <b>${esc(b.arte||'')}</b></p>
   <p class="m" style="margin:.3rem 0">Feito em ${esc(b.fabricado_em)}</p>
-  ${b.status==='estoque'?'<p class="tag" style="margin:.2rem 0 .6rem">falta entregar!</p><div class="row"><button class="btn sm" data-ent="'+b.numero+'">ENTREGAR</button><button class="btn sm x" data-delb="'+b.numero+'">Excluir</button></div>'
+  ${b.status==='estoque'?'<p class="tag" style="margin:.2rem 0 .6rem">falta entregar!</p><div class="row"><button class="btn sm" data-ent="'+b.numero+'">ENTREGAR</button><button class="btn sm x" data-delb="'+b.numero+'" data-pid="'+esc(b.pid)+'">COM DEFEITO</button></div>'
   :`<p style="margin:.2rem 0">Entregue em ${esc(b.entregue_em)} · ${brl(b.preco_venda)}</p><p class="${b.status==='recebido'?'ok':'tag'}" style="margin:0">${b.status==='recebido'?'Recebido':'A receber'}</p>`}</div>`).join('')||'<p class="m">Nenhum botton nesta folha.</p>'}</div>`;
   $('#voltar').onclick=listarFolhas;
-  el.querySelectorAll('[data-delb]').forEach(b=>b.onclick=async()=>{if(confirm('Excluir este botton?'))try{await api('DELETE','/folhas/'+f+'/bottons/'+b.dataset.delb);abrirFolha(f)}catch(er){falha(er)}});
-  el.querySelectorAll('[data-ent]').forEach(b=>b.onclick=()=>dialogo(
-    `<form method="dialog"><h2>Entregar botton ${String(b.dataset.ent).padStart(2,'0')}</h2><input name="preco" inputmode="decimal" placeholder="Preço de venda (R$)" required>
+  el.querySelectorAll('[data-delb]').forEach(b=>b.onclick=async()=>{if(confirm('Botton '+b.dataset.pid+' com defeito? Ele será excluído da folha e isso não pode ser desfeito.'))try{await api('DELETE','/folhas/'+f+'/bottons/'+b.dataset.delb);abrirFolha(f)}catch(er){falha(er)}});
+  el.querySelectorAll('[data-ent]').forEach(b=>b.onclick=()=>{
+    dialogo(
+    `<form method="dialog"><h2>Entregar botton ${String(b.dataset.ent).padStart(2,'0')}</h2>
+    <input name="preco" inputmode="decimal" placeholder="Preço de venda (R$)" required>
     <input name="arte" type="text" maxlength="100" placeholder="Arte (opcional)" autocomplete="off">
     <label class="c"><input type="checkbox" name="rec"> Ainda vou receber o valor</label>
     <div class="row"><button class="btn">Entregar</button><button type="button" class="btn s" data-x>Cancelar</button></div></form>`,
-    async fd=>{await api('POST','/folhas/'+f+'/bottons/'+b.dataset.ent+'/entregar',{preco:fd.get('preco'),arte:fd.get('arte'),a_receber:fd.get('rec')==='on'});abrirFolha(f);contarReceber()}));
+    async fd=>{await api('POST','/folhas/'+f+'/bottons/'+b.dataset.ent+'/entregar',{preco:fd.get('preco'),arte:fd.get('arte'),a_receber:fd.get('rec')==='on'});abrirFolha(f);contarReceber()});
+  });
   paginar(el);
 }
 

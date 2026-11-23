@@ -18,6 +18,7 @@ Tem 3 abas:
 - **Folha**: número de 000-000-000 a 999-999-999 (Lote = número + 1). Ao cadastrar a folha, você informa só quantos bottons ela tem (1 a 100): o número da folha é sempre o seguinte ao da última (a primeira é 000-000-000) e os bottons são criados automaticamente, numerados de 00 a 99 (Item = número + 1).
 - **Arte**: campo opcional (até 100 caracteres), informado na hora de entregar o botton.
 - **Entrega**: pede o preço de venda e a opção "valor a receber". Botton entregue não pode mais ser excluído.
+- **Botton com defeito**: no card do botton que ainda não foi entregue, o botão **COM DEFEITO** exclui aquele PID da folha, depois de pedir confirmação (a mensagem mostra o PID). Os outros bottons mantêm o mesmo PID. Botton já entregue não pode ser excluído, para não bagunçar o Caixa.
 - **Excluir folha**: pede confirmação e só funciona se nenhum botton da folha foi entregue. Excluir uma folha apaga os bottons não entregues dela.
 - **Caixa**: ao receber um valor, 53,50% vão para o Custo e o restante para o Lucro. Se o custo tiver 3 casas decimais ou mais, ele é sempre arredondado para cima (ex.: R$ 5,00 → custo 2,68 e lucro 2,32). A Qtd. de Bottons conta na entrega, mesmo a receber. O Custo começa em zero: o dinheiro entra pelo botão **Investir** e sai pelo **Custear** (que não deixa o Custo ficar negativo). As duas ações exigem descrição (até 200 caracteres).
 - **Valores**: o preço e os valores do Caixa aceitam vírgula (ex.: 4,50), com máximo de R$ 99.999.999,99.
@@ -28,7 +29,7 @@ Tem 3 abas:
 2. **Estoque**: cadastre a folha informando só a quantidade de bottons; o número da folha e os bottons são criados sozinhos. Abra a folha para ver os bottons.
    - A lista mostra as 100 folhas mais recentes (maior número primeiro). Ao chegar no último card aparece o botão **Carregar mais 100**, para trazer as 100 anteriores.
    - O card da folha mostra o código, o Lote e "N botton(s) · M entregue(s)": verde quando todos foram entregues e vermelho quando falta entregar algum.
-   - O card do botton mostra o PID, o Item, a arte, "Feito em" e o status. Botton não entregue mostra "falta entregar!", com os botões **ENTREGAR** e **Excluir**.
+   - O card do botton mostra o PID, o Item, a arte, "Feito em" e o status. Botton não entregue mostra "falta entregar!", com os botões **ENTREGAR** e **COM DEFEITO**.
 3. **Entregar**: informe o preço de venda e, se quiser, a **arte** (opcional). Marque "Ainda vou receber o valor" se ainda não foi pago.
 4. **À Receber**: toque em **Recebi!** quando o pagamento chegar.
 5. **Caixa**: acompanhe Bottons, Custo e Lucro. Use **Investir** para colocar dinheiro no Custo e **Custear** para retirar.
