@@ -6,17 +6,17 @@ Esta pasta é a raiz destinada ao repositório GitHub `pokepos`. O pacote conté
 
 ## O que faz
 
-A tela única **HISTÓRICO** mostra a quantidade de bottons cadastrados, excluindo posições **Com defeito**; **Custo** e **Lucro**, calculados apenas sobre valores recebidos; busca de folha por código e navegação de uma folha por vez; busca por PID ou número do item dentro da folha aberta; e as 100 posições PID dessa folha. Toque em qualquer PID para cadastrá-lo, editar o valor, mudar o recebimento, marcar defeito, desfazer defeito ou liberar a posição.
+A tela única **HISTÓRICO** mostra a quantidade de bottons cadastrados, excluindo posições **Com defeito**; **Custo** e **Lucro**, calculados apenas sobre valores recebidos; busca de lote por código e navegação de um lote por vez; busca pelos dois últimos dígitos do PID dentro do lote aberto; e as 100 posições PID desse lote. Toque em qualquer PID para cadastrá-lo, editar o valor, mudar o recebimento, marcar defeito, desfazer defeito ou liberar a posição.
 
 Não há uma linha do tempo separada de operações: a tela e os totais refletem o estado atual dos PIDs.
 
-## Faixa de folhas e PIDs
+## Faixa de lotes e PIDs
 
-Há **1.000.000.000 folhas**, dos códigos `000-000-000` até `999-999-999`. Cada uma apresenta 100 PIDs, de `/00` a `/99`, totalizando 100 bilhões de endereços possíveis. O PID mantém o formato `PID-LLL-LLL-LLL/II`; o primeiro PID é `PID-000-000-000/00` e o último é `PID-999-999-999/99`.
+Há **1.000.000.000 lotes**, numerados de `0` a `999.999.999`, com códigos de `000-000-000` até `999-999-999`. Cada lote apresenta 100 PIDs, de `/00` a `/99`, totalizando 100 bilhões de endereços possíveis. O PID mantém o formato `PID-LLL-LLL-LLL/II`; o primeiro PID é `PID-000-000-000/00` e o último é `PID-999-999-999/99`.
 
-As folhas e as posições vazias são **virtuais**, geradas pelo código. O banco não recebe 1 bilhão de folhas nem 100 bilhões de linhas. Ele armazena somente posições cadastradas ou marcadas com defeito. A posição vazia pode ser aberta sem preparação prévia.
+Os lotes e as posições vazias são **virtuais**, gerados pelo código. O banco não recebe 1 bilhão de lotes nem 100 bilhões de linhas. Ele armazena somente posições cadastradas ou marcadas com defeito. A posição vazia pode ser aberta sem preparação prévia.
 
-No campo de busca de folha, informe o código com ou sem hífens. Exemplo: `000-000-123` ou `000000123`. Os botões **Anterior** e **Próxima** navegam uma folha por vez. A folha inicial é `000-000-000`. A barra **Buscar botton nesta folha** filtra os PIDs exibidos pelo código do PID ou pelo número do item, somente na folha aberta.
+No campo de busca de lote, informe o código com ou sem hífens. Exemplo: `000-000-123` ou `000000123`. Os botões **Anterior** e **Próxima** navegam um lote por vez. A numeração começa em **Lote 0**, código `000-000-000`, e segue com **Lote 1**, **Lote 2** e assim por diante. A barra **Buscar pelo número do PID (00–99)** filtra o lote aberto pelos dois últimos dígitos do PID; por exemplo, `05` localiza o PID terminado em `/05`.
 
 ## Cadastro, defeito e recebimento
 
@@ -45,7 +45,7 @@ Se o SQL informar que `pid_registros` já existe com uma estrutura incompatível
 1. Crie ou atualize o repositório público `pokepos` e envie o conteúdo desta pasta à raiz.
 2. Em **Settings → Pages**, selecione **Deploy from a branch**, branch `main`, pasta `/ (root)`.
 3. Aguarde a publicação e abra a URL do site; ela mantém o caminho do repositório GitHub Pages.
-4. Entre com o usuário e a senha já existentes no Supabase e confirme que uma folha abre e que uma edição aparece após recarregar.
+4. Entre com o usuário e a senha já existentes no Supabase e confirme que um lote abre e que uma edição aparece após recarregar.
 
 Mantenha o cadastro público desativado. A chave publishable em `config.js` é feita para estar no cliente; as funções do banco e as permissões restringem as operações.
 

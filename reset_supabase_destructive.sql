@@ -7,7 +7,7 @@
 -- projeto Supabase. Use somente quando quiser intencionalmente reiniciar
 -- os dados operacionais. Não execute após começar a usar o PokéPOS 2.0.
 --
--- Os códigos de folhas e os 100 PIDs por folha são virtuais; só posições
+-- Os códigos de lotes e os 100 PIDs por lote são virtuais; só posições
 -- cadastradas ou marcadas com defeito são armazenadas.
 -- =====================================================================
 
@@ -65,7 +65,7 @@ language plpgsql stable security definer set search_path = pg_catalog, public, p
 declare v_resumo jsonb; v_pids jsonb;
 begin
   if p_folha is null or p_folha < 0 or p_folha > 999999999 then
-    raise exception 'Código de folha fora do intervalo permitido.';
+    raise exception 'Código do lote fora do intervalo permitido.';
   end if;
   select jsonb_build_object(
     'cadastrados', count(*) filter (where r.estado = 'cadastrado'),
@@ -90,7 +90,7 @@ create or replace function public.pos_atualizar_pid(
 language plpgsql security definer set search_path = pg_catalog, public, pg_temp as $$
 begin
   if p_folha is null or p_folha < 0 or p_folha > 999999999 then
-    raise exception 'Código de folha fora do intervalo permitido.';
+    raise exception 'Código do lote fora do intervalo permitido.';
   end if;
   if p_botton is null or p_botton < 0 or p_botton > 99 then
     raise exception 'Posição de PID fora do intervalo permitido.';
