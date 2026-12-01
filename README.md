@@ -1,97 +1,99 @@
-# PokéPOS 1.3
+# PokéPOS 2.0
 
-Site **privado** da PokéBottons para controle de estoque, entregas e caixa. Exige login (e-mail e senha). Site estático (PWA, mobile first) feito por Ruan Oliveira Lima, hospedado no **GitHub Pages**, com banco de dados e login no **Supabase**. Acompanha o tema claro ou escuro do aparelho.
+Sistema privado da PokéBottons para cadastrar bottons por PID e acompanhar recebimentos, custo e lucro. É um site estático/PWA, mobile first, hospedado no GitHub Pages e conectado ao Supabase para autenticação e dados. Feito por Ruan Oliveira Lima.
 
-Esta pasta é a **raiz de um repositório** no GitHub (`pokepos`).
-
----
+Esta pasta é a raiz destinada ao repositório GitHub `pokepos`. O pacote contém somente o PokéPOS 2.0.
 
 ## O que faz
 
-Tem 3 abas:
-- **Estoque**: folhas (lotes) e bottons. Cada folha tem até 100 bottons.
-- **À Receber**: bottons entregues que ainda não foram pagos. A aba mostra um selo com a quantidade pendente.
-- **Caixa**: Qtd. de Bottons, Custo e Lucro, mais o histórico de eventos.
+A tela única **HISTÓRICO** mostra a quantidade de bottons cadastrados, excluindo posições **Com defeito**; **Custo** e **Lucro**, calculados apenas sobre valores recebidos; busca de folha por código e navegação de uma folha por vez; e as 100 posições PID da folha aberta. Toque em qualquer PID para cadastrá-lo, editar o valor, mudar o recebimento, marcar defeito, desfazer defeito ou liberar a posição.
 
-## Regras
-- **PID**: formato `PID-000-000-000/00`. Os 9 primeiros dígitos são a folha e os 2 últimos, o botton.
-- **Folha**: número de 000-000-000 a 999-999-999 (Lote = número + 1). Ao cadastrar a folha, você informa só quantos bottons ela tem (1 a 100): o número da folha é sempre o seguinte ao da última (a primeira é 000-000-000) e os bottons são criados automaticamente, numerados de 00 a 99 (Item = número + 1).
-- **Arte**: campo opcional (até 100 caracteres), informado na hora de entregar o botton.
-- **Entrega**: pede o preço de venda e a opção "valor a receber". Botton entregue não pode mais ser excluído.
-- **Botton com defeito**: no card do botton que ainda não foi entregue, o botão **COM DEFEITO** exclui aquele PID da folha, depois de pedir confirmação (a mensagem mostra o PID). Os outros bottons mantêm o mesmo PID. Botton já entregue não pode ser excluído, para não bagunçar o Caixa.
-- **Excluir folha**: pede confirmação e só funciona se nenhum botton da folha foi entregue. Excluir uma folha apaga os bottons não entregues dela.
-- **Caixa**: ao receber um valor, 53,50% vão para o Custo e o restante para o Lucro. Se o custo tiver 3 casas decimais ou mais, ele é sempre arredondado para cima (ex.: R$ 5,00 → custo 2,68 e lucro 2,32). A Qtd. de Bottons conta na entrega, mesmo a receber. O Custo começa em zero: o dinheiro entra pelo botão **Investir** e sai pelo **Custear** (que não deixa o Custo ficar negativo). As duas ações exigem descrição (até 200 caracteres).
-- **Valores**: o preço e os valores do Caixa aceitam vírgula (ex.: 4,50), com máximo de R$ 99.999.999,99.
-- Horários são guardados em UTC e exibidos em America/Sao_Paulo.
+Não há uma linha do tempo separada de operações: a tela e os totais refletem o estado atual dos PIDs.
 
-## Como usar
-1. Entre com o e-mail e a senha criados no Supabase. A sessão fica guardada no aparelho e renova sozinha, e o e-mail é lembrado; use **Sair** para encerrar.
-2. **Estoque**: cadastre a folha informando só a quantidade de bottons; o número da folha e os bottons são criados sozinhos. Abra a folha para ver os bottons.
-   - A lista mostra as 100 folhas mais recentes (maior número primeiro). Ao chegar no último card aparece o botão **Carregar mais 100**, para trazer as 100 anteriores.
-   - O card da folha mostra o código, o Lote e "N botton(s) · M entregue(s)": verde quando todos foram entregues e vermelho quando falta entregar algum.
-   - O card do botton mostra o PID, o Item, a arte, "Feito em" e o status. Botton não entregue mostra "falta entregar!", com os botões **ENTREGAR** e **COM DEFEITO**.
-3. **Entregar**: informe o preço de venda e, se quiser, a **arte** (opcional). Marque "Ainda vou receber o valor" se ainda não foi pago.
-4. **À Receber**: toque em **Recebi!** quando o pagamento chegar.
-5. **Caixa**: acompanhe Bottons, Custo e Lucro. Use **Investir** para colocar dinheiro no Custo e **Custear** para retirar.
-   - O histórico mostra os 100 eventos mais recentes (Entrega, Recebimento, Custeio e Investimento, juntos). Ao chegar no último card, aparece o botão **Carregar mais 100** para trazer os 100 anteriores, quantas vezes quiser, até o início.
-   - O Recebimento mostra quanto foi para o Custo e quanto foi para o Lucro. Custeio e Investimento mostram a descrição.
+## Faixa de folhas e PIDs
 
-**Listas:** em todas as listas (folhas, bottons, À Receber e histórico) aparece um card por vez. Navegue com **Anterior** e **Próxima**, com o contador (ex.: 2 / 7).
+Há **1.000.000.000 folhas**, dos códigos `000-000-000` até `999-999-999`. Cada uma apresenta 100 PIDs, de `/00` a `/99`, totalizando 100 bilhões de endereços possíveis. O PID mantém o formato `PID-LLL-LLL-LLL/II`; o primeiro PID é `PID-000-000-000/00` e o último é `PID-999-999-999/99`.
 
-**Sem internet:** o app abre, mas os dados exigem conexão ("Sem conexão. Tente novamente.").
+As folhas e as posições vazias são **virtuais**, geradas pelo código. O banco não recebe 1 bilhão de folhas nem 100 bilhões de linhas. Ele armazena somente posições cadastradas ou marcadas com defeito. A posição vazia pode ser aberta sem preparação prévia.
 
-## Instalação
+No campo de busca, informe o código da folha com ou sem hífens. Exemplo: `000-000-123` ou `000000123`. Os botões **Anterior** e **Próxima** navegam uma folha por vez. A folha inicial é `000-000-000`.
 
-### 1. Supabase (banco e login)
-1. Crie um projeto em supabase.com.
-2. Em **Authentication**, **Sign In / Providers**, desligue **Allow new users to sign up** (obrigatório: só você deve entrar).
-3. Em **SQL Editor**, cole todo o `setup_supabase.sql` desta pasta e execute **uma única vez**.
-4. Em **Authentication**, **Users**, **Add user**, crie o seu e-mail e senha (marque **Auto Confirm User**).
-5. Em **Project Settings**, **API Keys**, copie a **Project URL** e a chave **publishable** (ou **anon**).
+## Cadastro, defeito e recebimento
 
-O PokéPOS e o PIDgey usam o **mesmo projeto do Supabase**. Rode o setup do PokéPOS **primeiro** (ele cria as tabelas, as operações e as permissões) e o do PIDgey depois.
+- Toque em um PID vazio e escolha **Cadastrado** ou **Com defeito**.
+- Para cadastrar, informe o valor em reais. O valor deve ser maior que zero e pode ser editado depois.
+- Marque **Ainda vou receber o valor** enquanto estiver pendente. Desmarcada, a posição fica como recebida. O status pode ser alterado posteriormente.
+- Uma posição com defeito não entra na quantidade cadastrada nem nos cálculos financeiros. É possível desfazer a marcação.
+- Ao editar um botton cadastrado, mudar valor ou recebimento recalcula os resumos imediatamente. Liberar uma posição ou transformá-la em defeito remove o valor cadastrado; o app pede confirmação.
+- Posições vazias não precisam ser criadas no banco. Não é necessário fazer uma ação para cada PID que nunca foi usado.
 
-### 2. Configurar o site
-- Em `config.js`, troque `SUPABASE_URL` pela Project URL e `SUPABASE_CHAVE` pela chave publishable.
-- Essa chave pode ficar no repositório público: quem protege os dados é o banco. **Nunca** use a chave `secret` ou `service_role`.
-- Se for publicar em outra conta do GitHub, troque `limaoruan` pelo seu usuário em `index.html` e no `LICENCE.md`.
+### Regra de Custo e Lucro
 
-### 3. Publicar no GitHub Pages
-1. Crie um repositório **público** chamado `pokepos`.
-2. Envie todo o conteúdo desta pasta para a raiz do repositório, O arquivo `.nojekyll` é opcional.
-3. Em **Settings**, **Pages**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`.
-4. Aguarde alguns minutos. O endereço será https://limaoruan.github.io/pokepos/
+Para cada valor **recebido**, 53,5% vão para Custo, com arredondamento sempre para cima ao centavo. O restante vai para Lucro. Exemplo para R$ 5,00: Custo R$ 2,68 e Lucro R$ 2,32. Valores pendentes não entram nos totais. Os totais são recalculados a partir dos registros atuais.
 
-### 4. Testar
-1. Abra o endereço e entre com o e-mail e a senha criados no Supabase.
-2. Cadastre uma folha (com a quantidade de bottons) para ver se o banco responde.
-3. Configure o monitor do Checkly descrito em **Manutenção** (no README do PIDgey) e rode o **Run test**; ele usa a função `consultar_pid`, criada pelo `setup_supabase.sql` do PIDgey.
+## Configuração do Supabase
 
-### 5. Instalar como app (opcional)
-Os sites são PWA. No celular, abra o endereço do site e use **Adicionar à tela inicial**:
-- **Android:** menu do navegador, **Instalar app** ou **Adicionar à tela inicial**.
-- **iPhone:** botão **Compartilhar**, **Adicionar à Tela de Início**.
+1. No projeto Supabase, abra **SQL Editor**.
+2. Execute o arquivo `setup_supabase.sql` inteiro. Ele cria a tabela, as funções e as permissões usadas pelo PokéPOS 2.0, sem apagar linhas ou tabelas que já existam.
+3. Em **Authentication → Sign In / Providers**, mantenha desativado **Allow new users to sign up**. O aplicativo é privado.
+4. Em `config.js`, confira a Project URL e a chave **publishable** (ou **anon**) do projeto. Nunca use chave `secret` ou `service_role` no site.
 
-## Manutenção
-O plano gratuito do Supabase pausa o projeto após cerca de 7 dias com pouca atividade no banco de dados. Para evitar isso, um monitor gratuito no **Checkly** abre o PIDgey num navegador de verdade a cada 6 horas e consulta o PID de teste `PID-000-000-000/00` (função `consultar_pid`, criada pelo `setup_supabase.sql` do PIDgey). Como o PokéPOS e o PIDgey usam o mesmo projeto do Supabase, esse único monitor serve para os dois. O passo a passo completo (conta, script, frequência, round-robin e alertas) está na seção **Manutenção** do README do PIDgey.
-- Se o monitor falhar, o projeto provavelmente pausou: abra-o no painel do Supabase e clique em **Resume project** (o aviso por e-mail do Supabase chega cerca de 1 semana antes).
-- Para atualizar o site, edite os arquivos no repositório; o GitHub Pages publica sozinho em alguns minutos.
+Se o SQL informar que `pid_registros` já existe com uma estrutura incompatível, interrompa a instalação e revise essa tabela antes de continuar. A tabela não libera acesso direto pela API REST. As leituras e alterações passam por funções RPC autorizadas para usuários autenticados. A única função pública é `pos_keepalive`, que consulta a tabela e devolve apenas `ok`.
+
+## Publicação no GitHub Pages
+
+1. Crie ou atualize o repositório público `pokepos` e envie o conteúdo desta pasta à raiz.
+2. Em **Settings → Pages**, selecione **Deploy from a branch**, branch `main`, pasta `/ (root)`.
+3. Aguarde a publicação e abra a URL do site; ela mantém o caminho do repositório GitHub Pages.
+4. Entre com o usuário e a senha já existentes no Supabase e confirme que uma folha abre e que uma edição aparece após recarregar.
+
+Mantenha o cadastro público desativado. A chave publishable em `config.js` é feita para estar no cliente; as funções do banco e as permissões restringem as operações.
+
+## Monitor de atividade no Checkly
+
+O projeto Supabase gratuito pode pausar após período de baixa atividade. O monitor usa um navegador real a cada 6 horas e abre o PokéPOS na rota pública de keepalive. Essa rota chama uma RPC que lê a tabela de registros, mas não precisa de login e retorna apenas `ok`; não consulta nem registra dados de bottons no log.
+
+**URL a abrir** (substitua pelo endereço final do site, se diferente):
+
+```text
+https://limaoruan.github.io/pokepos/?keepalive=1
+```
+
+**Browser Check (Playwright):**
+
+```js
+import { test, expect } from '@playwright/test'
+
+test('PokéPOS consulta o Supabase sem expor dados', async ({ page }) => {
+  const resposta = page.waitForResponse(r =>
+    r.url().includes('/rest/v1/rpc/pos_keepalive'))
+  await page.goto('https://limaoruan.github.io/pokepos/?keepalive=1')
+  const r = await resposta
+  expect(r.status()).toBe(200)
+  expect(await r.json()).toBe('ok')
+  console.log('Status: ' + r.status() + ' · keepalive: ok')
+})
+```
+
+Configure o Checkly com frequência a cada 6 horas, localização **Round-robin**, **Parallel runs** desligado (aproximadamente 120 execuções mensais) e alertas por e-mail. Use **Run test**, confirme resultado verde, clique em **Save** e confira que o check está ativado e não silenciado. **Run test** sozinho não ativa o agendamento. Depois de 6 a 12 horas, confira as execuções agendadas no histórico.
+
+Se o check falhar, abra o projeto Supabase e confira se está pausado; se estiver, selecione **Resume project**. Após erro de DNS, aguarde o endereço do Supabase voltar e rode o check novamente.
+
+## PWA e funcionamento sem internet
+
+No celular, abra o endereço do site e escolha **Instalar app** ou **Adicionar à tela inicial** no Android; no iPhone, use **Compartilhar → Adicionar à Tela de Início**. Sem internet, a interface pode abrir pelo cache, mas login, leitura e gravação precisam de conexão.
 
 ## Arquivos
-- `index.html`: o site inteiro (HTML, CSS e JavaScript)
-- `config.js`: URL e chave publishable do Supabase
-- `setup_supabase.sql`: cria o banco do PokéPOS (rode uma única vez)
-- `service-worker.js`, `manifest.webmanifest`: PWA
-- `logo.png`, `icon-*.png`, `favicon*`, `apple-touch-icon.png`, `og-image.jpg`: imagens
-- `LICENCE.md`: licença do projeto
-- `robots.txt`, `.nojekyll`
 
-## Segurança
-- **Cadastro de novos usuários desligado:** no Supabase, em **Authentication**, **Sign In / Providers**, mantenha **Allow new users to sign up** desligado. Se ficar ligado, qualquer pessoa pode criar uma conta e entrar.
-- **Chave do `config.js`:** a chave **publishable** (ou **anon**) pode ficar no repositório público, porque quem protege os dados é o banco. **Nunca** coloque a chave `secret` ou `service_role`.
-- **Banco:** as tabelas têm RLS ligado e só o usuário logado lê e altera. O histórico do Caixa não pode ser editado nem apagado pelo site.
+- `index.html`: interface, autenticação e chamadas ao Supabase.
+- `config.js`: Project URL e chave publishable/anon.
+- `setup_supabase.sql`: cria a tabela, as funções e as permissões necessárias para o PokéPOS 2.0.
+- `service-worker.js`, `manifest.webmanifest`: instalação e cache PWA.
+- `logo.png`, ícones, favicons e `og-image.jpg`: identidade visual.
+- `LICENCE.md`: licença do projeto.
 
----
+## Licença
+
+PokéPOS 2.0 está sob CC BY-SA 4.0. Consulte `LICENCE.md` para os termos e atribuição.
 
 © 2026 Ruan Oliveira Lima · Instagram: https://www.instagram.com/limaoruan/
-Licença: CC BY-SA 4.0 (texto completo no `LICENCE.md`)

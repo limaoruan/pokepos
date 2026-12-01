@@ -1,48 +1,37 @@
-# Licença — PokéPOS 1.3
+# Licença — PokéPOS 2.0
 
-**PokéPOS — Sistema privado de estoque, entregas e caixa da PokéBottons** © 2026 Ruan Oliveira Lima.
+**PokéPOS — controle de PIDs, recebimentos, custo e lucro da PokéBottons** © 2026 Ruan Oliveira Lima.
 
-Este projeto está licenciado sob a <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="license noopener noreferrer">Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)</a>.
-
----
+O material original deste projeto é disponibilizado sob a licença [Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br).
 
 ## Você tem permissão para
 
-- **Compartilhar** — copiar e redistribuir o material em qualquer suporte ou formato
-- **Adaptar** — remixar, transformar e criar a partir do material para qualquer fim, inclusive comercial
+- **Compartilhar** — copiar e redistribuir o material em qualquer suporte ou formato.
+- **Adaptar** — remixar, transformar e criar a partir do material, inclusive para fins comerciais.
 
-Desde que respeite os termos desta licença.
+Desde que respeite as condições da licença.
 
----
+## Condições
 
-## Sob as seguintes condições
+**Atribuição** — dê crédito apropriado ao autor original, inclua um link para a licença e indique se foram feitas alterações. A atribuição não deve sugerir que o autor endossa você ou seu uso.
 
-**Atribuição** — Você deve dar o crédito apropriado ao autor original, incluir um link para a licença e indicar se foram feitas alterações. Você pode fazê-lo de qualquer forma razoável, mas não de forma que sugira que o licenciante endossa você ou seu uso.
-
-**CompartilhaIgual** — Se você remixar, transformar ou criar a partir deste material, deverá distribuir suas contribuições sob a mesma licença CC BY-SA 4.0.
+**CompartilhaIgual** — distribua adaptações sob a mesma licença CC BY-SA 4.0.
 
 Atribuição sugerida:
 
-> Derivado do projeto PokéPOS por [Ruan Oliveira Lima](https://www.instagram.com/limaoruan/) © 2026 — <a href="https://github.com/limaoruan/pokepos" target="_blank" rel="noopener noreferrer">https://github.com/limaoruan/pokepos</a> — <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="license noopener noreferrer">CC-BY-SA 4.0</a>
+> Derivado do projeto PokéPOS por Ruan Oliveira Lima © 2026 — https://github.com/limaoruan/pokepos — CC BY-SA 4.0. Alterações realizadas.
 
----
+## Material coberto
 
-## O que está coberto por esta licença
+Esta licença cobre o material original do PokéPOS 2.0, incluindo `index.html`, `config.js`, `setup_supabase.sql`, `service-worker.js`, `manifest.webmanifest`, documentação e ativos visuais originais incluídos nesta pasta.
 
-- Código-fonte: `index.html`, `config.js`, `service-worker.js`
-- Script SQL: `setup_supabase.sql`
-- Ativos visuais originais: `logo.png`, `og-image.jpg`, `favicon.ico`, `favicon-16.png`, `favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`
-- Configuração e publicação: `manifest.webmanifest`, `robots.txt`, `.nojekyll`
-- Documentação: `README.md`, `LICENCE.md`
+## Serviços de terceiros
 
----
+Os serviços e componentes de terceiros mantêm seus próprios termos e licenças:
 
-## Dependências de terceiros
-
-Este projeto utiliza serviços e bibliotecas de terceiros com suas próprias licenças e termos de uso:
-
-| Serviço / Biblioteca | Uso | Licença / Termos |
+| Serviço | Uso | Termos/licença |
 |---|---|---|
-| [Supabase](https://supabase.com) | Banco de dados e autenticação (login), acessados direto pela API REST e de autenticação | [Apache 2.0](https://github.com/supabase/supabase/blob/master/LICENSE) |
-| [GitHub Pages](https://github.com) | Hospedagem do site (Pages) | [Termos de serviço do GitHub](https://docs.github.com/pt/site-policy/github-terms/github-terms-of-service) |
-| [Claude (Anthropic)](https://www.anthropic.com) | Assistência com IA no desenvolvimento | [Política de Uso Anthropic](https://www.anthropic.com/legal/aup) |
+| Supabase | Autenticação, banco de dados e API REST/RPC | [Termos do Supabase](https://supabase.com/terms) |
+| GitHub Pages | Hospedagem estática opcional | [Termos do GitHub](https://docs.github.com/pt/site-policy/github-terms/github-terms-of-service) |
+
+Esta licença não concede direitos sobre marcas, nomes ou propriedade intelectual de terceiros.
