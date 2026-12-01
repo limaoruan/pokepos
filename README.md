@@ -6,7 +6,7 @@ Esta pasta é a raiz destinada ao repositório GitHub `pokepos`. O pacote conté
 
 ## O que faz
 
-A tela única **HISTÓRICO** mostra a quantidade de bottons cadastrados, excluindo posições **Com defeito**; **Custo** e **Lucro**, calculados apenas sobre valores recebidos; busca de folha por código e navegação de uma folha por vez; e as 100 posições PID da folha aberta. Toque em qualquer PID para cadastrá-lo, editar o valor, mudar o recebimento, marcar defeito, desfazer defeito ou liberar a posição.
+A tela única **HISTÓRICO** mostra a quantidade de bottons cadastrados, excluindo posições **Com defeito**; **Custo** e **Lucro**, calculados apenas sobre valores recebidos; busca de folha por código e navegação de uma folha por vez; busca por PID ou número do item dentro da folha aberta; e as 100 posições PID dessa folha. Toque em qualquer PID para cadastrá-lo, editar o valor, mudar o recebimento, marcar defeito, desfazer defeito ou liberar a posição.
 
 Não há uma linha do tempo separada de operações: a tela e os totais refletem o estado atual dos PIDs.
 
@@ -16,7 +16,7 @@ Há **1.000.000.000 folhas**, dos códigos `000-000-000` até `999-999-999`. Cad
 
 As folhas e as posições vazias são **virtuais**, geradas pelo código. O banco não recebe 1 bilhão de folhas nem 100 bilhões de linhas. Ele armazena somente posições cadastradas ou marcadas com defeito. A posição vazia pode ser aberta sem preparação prévia.
 
-No campo de busca, informe o código da folha com ou sem hífens. Exemplo: `000-000-123` ou `000000123`. Os botões **Anterior** e **Próxima** navegam uma folha por vez. A folha inicial é `000-000-000`.
+No campo de busca de folha, informe o código com ou sem hífens. Exemplo: `000-000-123` ou `000000123`. Os botões **Anterior** e **Próxima** navegam uma folha por vez. A folha inicial é `000-000-000`. A barra **Buscar botton nesta folha** filtra os PIDs exibidos pelo código do PID ou pelo número do item, somente na folha aberta.
 
 ## Cadastro, defeito e recebimento
 

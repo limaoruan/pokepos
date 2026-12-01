@@ -1,6 +1,6 @@
 // PokéPOS 2.0 · service worker de instalação e abertura offline.
 // Rede primeiro. O keepalive e as chamadas de dados ao Supabase não são armazenados no cache.
-const CACHE = 'pokepos-v2.0.0';
+const CACHE = 'pokepos-v2.0.1';
 const ROOT = self.registration.scope;
 const SHELL = ['./','manifest.webmanifest','config.js','favicon.ico','icon-192.png','icon-512.png','apple-touch-icon.png','favicon-16.png','favicon-32.png','favicon-48.png','logo.png','og-image.jpg'];
 self.addEventListener('install', event => {
